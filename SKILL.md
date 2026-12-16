@@ -10,7 +10,7 @@ Este repositorio automatiza de principio a fin la creación de videos verticales
 - **Idioma obligatorio:** todo el contenido (guion, narración, subtítulos, etiquetas en pantalla, miniatura y metadatos) se genera **100% en español**.
 - **Motor de voz (Python):** `scripts/voice.py` usa el SDK oficial de Python de **ElevenLabs** (`elevenlabs` + `python-dotenv`, leyendo `ELEVENLABS_API_KEY` desde `.env` en la raíz) con el modelo `eleven_multilingual_v2` y la voz masculina natural y dinámica **`brian`** (`nPczCjzI2devNBz1zQrb`) fija por defecto (también disponibles: `adam`, `george`, `liam`, `charlie`, `daniel`, `eric`).
 - **Reconocimiento de voz:** `scripts/words.py` usa `faster-whisper` (`small` multilingüe) con `language="es"` y normalización Unicode para tildes y `ñ`.
-- **Carpeta de salida:** cada proyecto y sus entregables (`video.mp4`, `miniatura.png`, `youtube_info.txt`) se guardan dentro de `videos/<nombre-del-video>/` para respaldo directo en GitHub.
+- **Carpeta de salida:** cada proyecto y sus entregables (`video.mp4`, `miniatura.png`, `youtube_info.txt`) se guardan localmente dentro de `videos/<nombre-del-video>/`. Los archivos entregables (`video.mp4`, `miniatura.png`, `youtube_info.txt`) están excluidos en `.gitignore` para **no entrar al commit normal de git** y se publican exclusivamente como adjuntos de un **GitHub Release** (`tema-X`).
 - **Seguridad:** `.env` está protegido en `.gitignore`. **Nunca** imprimas, expongas ni subas `.env` a GitHub.
 
 ---
@@ -61,20 +61,29 @@ Cuando el usuario escriba `"Haz el tema #X"` (por ejemplo, `"Haz el tema #4"`), 
 8. **Exportar los 3 entregables finales en `videos/tema-XX-<slug>/`:**
    - Exporta `video.mp4` (1080×1920):
      - En estilos 2D (`historia-minimalista`, `futurismo-tech`, `atlas-datos`): `node tools/capture.mjs video video.mp4`
-     - En estilos 3D (`simulacion-cientifica`, `misterio-oscuro`) sin GPU: `SOFTWARE_GL=1 QS='&res=0.55&aa=0&shadow=1024&dof=0' FPS=24 node tools/capture.mjs video video.mp4` (si excede el tiempo por comando, renderizar por bloques de ~5 s y concatenar con `ffmpeg -f concat` + `data/mix.wav`).
+     - En estilos 3D (`simulacion-cientifica`, `misterio-oscuro`) sin GPU: `SOFTWARE_GL=1 QS='&res=0.55&aa=0&shadow=1024&dof=0' FPS=24 node tools/capture.mjs video video.mp4` (si excede el tiempo por comando, renderizar por bloques de ~8–9 s y concatenar con `ffmpeg -f concat` + `data/mix.wav`).
    - Genera automáticamente en la misma carpeta (`videos/tema-XX-<slug>/`) si aún no se ejecutó el hook automático:
      - `../../scripts/py ../../scripts/export_short.py . --video video.mp4`
    - Esto garantiza los 3 archivos exactos en `videos/tema-XX-<slug>/`:
      1. **`video.mp4`** (1080×1920, audio mezclado y `+faststart`)
      2. **`miniatura.png`** (1080×1920, fotograma más llamativo + máximo 3 palabras grandes con borde negro)
      3. **`youtube_info.txt`** (ficha completa lista para copiar y pegar con estilo elegido, título ≤50 chars + 1 emoji + `#Shorts`, descripción de 2 líneas + llamado a suscribirse + 4 hashtags, 10 etiquetas y configuración de YouTube).
-9. **Respaldo automático en GitHub:**
-   - Verifica que `.env` no aparezca en `git status` (debe estar ignorado por `.gitignore`).
-   - Ejecuta desde la raíz del repositorio:
+9. **Respaldo en GitHub + Release `tema-X` (sin meter los entregables al commit normal):**
+   - Verifica que `.env`, `video.mp4`, `miniatura.png` y `youtube_info.txt` **NO** aparezcan en `git status` (están ignorados en `.gitignore`).
+   - Sube el código fuente del proyecto y `temas.md` (marcado `[x]`):
      ```bash
      git add . && git commit -m "Video tema #X" && git push
      ```
-   - Entrega al usuario las rutas exactas de `video.mp4`, `miniatura.png` y `youtube_info.txt`, junto con un resumen del estilo elegido.
+   - Crea un **GitHub Release** llamado `tema-X` adjuntando los 3 entregables directamente para descarga inmediata (como comando separado):
+     ```bash
+     gh release create "tema-X" \
+       videos/tema-XX-<slug>/video.mp4 \
+       videos/tema-XX-<slug>/miniatura.png \
+       videos/tema-XX-<slug>/youtube_info.txt \
+       --title "tema-X" \
+       --notes-file videos/tema-XX-<slug>/youtube_info.txt
+     ```
+   - Entrega al usuario el enlace directo al Release de GitHub, las rutas locales y el resumen del estilo elegido.
 
 ---
 

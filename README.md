@@ -17,4 +17,4 @@ Flujo automatizado en Python para producir YouTube Shorts / TikToks / Reels vert
 Consulta la lista de 30 ideas en `temas.md` y escribe:
 > `"Haz el tema #X"`
 
-El flujo marcará el tema como `[x]`, elegirá automáticamente el mejor estilo visual de los 5, generará el guion de 25–30 s en español, producirá `video.mp4`, `miniatura.png` y `youtube_info.txt` en `videos/tema-XX-<slug>/`, y respaldará todo en GitHub.
+El flujo marcará el tema como `[x]`, elegirá automáticamente el mejor estilo visual de los 5, generará el guion de 25–30 s en español, producirá `video.mp4`, `miniatura.png` y `youtube_info.txt` en `videos/tema-XX-<slug>/`, respaldará el código en git (sin binarios pesados) y publicará los 3 archivos como un **GitHub Release (`tema-X`)**.

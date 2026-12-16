@@ -24,12 +24,16 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Large intermediate audio/render temp files
-*.wav
+# Large render outputs, release assets & temp files (subidos solo vía GitHub Releases)
+*.mp4
 *.mov
+*.wav
 *.part
 renders/
 review/
+videos/**/video.mp4
+videos/**/miniatura.png
+videos/**/youtube_info.txt
 videos/**/data/narration.wav
 videos/**/data/mix.wav
 videos/**/review/
