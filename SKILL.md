@@ -1,124 +1,100 @@
 ---
 name: ai-antigravity-video-skill
-description: Make narrated faceless YouTube Shorts / TikToks / Reels fully in code on the user's computer, with a free local AI voice and word-synced captions, $0. Six styles - Deep Dive 3D (Zack D. Films-like 3D "what happens if" body/science explainers), Night File 3D (unsolved mysteries, true crime), Inside Out (flat 2D x-ray explainers), Stick Story (stick-figure "what would you do if" survival steps), Paper Atlas (history in cut paper with maps), Tall Tale 3D (funny true stories with flat 2D cartoon people in a sunny 3D world, one-word captions). Use whenever someone wants a faceless short, a what-if or what-happens-if explainer, a Zack D. Films style video, a mystery or true-crime short, a stick-figure story, a history short, a funny true story or storytime cartoon short, or a video in one of these styles, even from just a topic. Can also upload the finished short to the user's YouTube channel through Zapier when they ask.
+description: Produce YouTube Shorts / TikToks / Reels 100% en español (guion, voz humana con ElevenLabs Python SDK, subtítulos sincronizados con Whisper en español, 5 estilos visuales propios 1080x1920, miniatura.png automática y youtube_info.txt). Soporta el comando rápido "Haz el tema #X" leyendo temas.md, eligiendo automáticamente el mejor estilo visual y respaldando en GitHub.
 ---
 
-# Faceless Shorts
+# Producción Automatizada de YouTube Shorts en Español
 
-You make a finished vertical short from a topic: script, voice, word-synced captions, animated shots, sound and
-music, rendered to MP4. **Everything is code**: canvas drawing, headless Chrome capture, ffmpeg, a local Kokoro voice,
-local Whisper word timing, numpy sound. No AI images or video, no API keys, no credits.
-`SKILL` = the folder this file is in. Projects live in `~/faceless-shorts/<short-name>/`.
+Este repositorio automatiza de principio a fin la creación de videos verticales **1080×1920 (9:16)** **100% en español** (guion, voz humana natural con **ElevenLabs** en Python, subtítulos dinámicos sincronizados con **Whisper `language="es"`**, efectos y música procedural, `miniatura.png` y `youtube_info.txt`).
 
-| style | what it makes | length · aspect |
-|---|---|---|
-| **Deep Dive 3D** `deep-dive` | the flagship, Zack D. Films-like: sculpted 3D people in sunlit sets, glowing x-ray bodies, camera journeys through blood vessels, shallow focus. "What happens if…?" body and science | 30-45 s · 9:16 |
-| **Night File 3D** `night-file` | unsolved mysteries / true crime: dark 3D places with one light, faceless people (the subject glows red), typewriter dates, case-file inserts | 30-45 s · 9:16 |
-| **Inside Out** `inside-out` | flat 2D "What happens if…?" explainer: a simple hero, x-ray cutaways, bold 1-3 word captions, punchy cuts | 25-40 s · 9:16 |
-| **Stick Story** `stick-story` | "What would you do if…?" survival steps: stick people with acting eyes, flat rooms day/night, gold step cards | 30-45 s · 9:16 |
-| **Paper Atlas** `paper-atlas` | history in cut paper: parchment maps, crimson routes, gold date ribbons, period figures | 30-45 s · 9:16 |
-| **Tall Tale 3D** `tall-tale` | funny true stories: flat 2D cartoon people (big round heads, ink outlines) acting in a sunny 3D small-town world, camera always moving, one-word captions | 40-60 s · 9:16 |
+- **Idioma obligatorio:** todo el contenido (guion, narración, subtítulos, etiquetas en pantalla, miniatura y metadatos) se genera **100% en español**.
+- **Motor de voz (Python):** `scripts/voice.py` usa el SDK oficial de Python de **ElevenLabs** (`elevenlabs` + `python-dotenv`, leyendo `ELEVENLABS_API_KEY` desde `.env` en la raíz) con el modelo `eleven_multilingual_v2` y la voz masculina natural y dinámica **`brian`** (`nPczCjzI2devNBz1zQrb`) fija por defecto (también disponibles: `adam`, `george`, `liam`, `charlie`, `daniel`, `eric`).
+- **Reconocimiento de voz:** `scripts/words.py` usa `faster-whisper` (`small` multilingüe) con `language="es"` y normalización Unicode para tildes y `ñ`.
+- **Carpeta de salida:** cada proyecto y sus entregables (`video.mp4`, `miniatura.png`, `youtube_info.txt`) se guardan dentro de `videos/<nombre-del-video>/` para respaldo directo en GitHub.
+- **Seguridad:** `.env` está protegido en `.gitignore`. **Nunca** imprimas, expongas ni subas `.env` a GitHub.
 
-Which style: body / health / science "what happens if" → **Deep Dive 3D** (or **Inside Out** for a lighter, faster 2D
-look) · creepy, unexplained, true crime, "this happened in 1971" → **Night File 3D** · survival, life hacks, "here's what
-you do" → **Stick Story** · a historical event, "how X happened" → **Paper Atlas** · a funny or clever true story, a con, a loophole, "this guy did X" → **Tall Tale 3D**. If it isn't obvious, ask once.
+---
 
-Each style = `styles/<style>/style-sheet.png` (the look in one image, drawn by the style's own code) + `STYLE.md` (the rules + the engine manual) +
-`example/` (a complete project that renders as-is). **Read the style's STYLE.md in full before planning.**
+## Los 5 estilos visuales propios (1080×1920)
 
-## 0. First use on a computer
-`bash SKILL/scripts/setup.sh` until it prints **All set** (checks Node 22+, ffmpeg, Chrome; builds `~/.faceless-shorts/venv`;
-downloads the Kokoro voice ~340 MB and Whisper small.en ~0.5 GB). Install anything missing the free, official way, and ask
-before anything that needs a password. Then `bash SKILL/scripts/selftest.sh` must print **SELFTEST PASSED**: open the
-contact sheet and clip it names and look at them.
+Elige siempre el estilo que mejor potencie la retención y claridad del tema:
 
-## 1. Intake (ONE message, defaults filled in)
-Ask only what's unknown, all at once: topic (or "you pick 3 ideas"), a link to a short whose format they like (optional),
-length (default ~30 s), voice (`SKILL/scripts/py SKILL/scripts/voice.py --list`; default `am_michael`), voiceover mode:
-**AI voice** (default) · **their own recording** (they record after seeing the script; `words.py --audio`) ·
-**captions-only** (no voice yet; `estimate.py`), music (built-in bed · none · their own royalty-free file), end line / handle.
-"Just go" = the defaults.
+| # | Estilo | Carpeta (`styles/<id>`) | Estética y visuales | Ideal para |
+|---|---|---|---|---|
+| 1 | **Simulación Científica 3D** | `simulacion-cientifica` | Visuales anatómicos, físicos o microscópicos limpios en 3D sobre fondo oscuro de laboratorio, rayos X cian, órganos y cámaras de partículas | Cuerpo humano, biología, medicina, neurociencia, química y física |
+| 2 | **Misterio y Suspenso Oscuro** | `misterio-oscuro` | Estética cinematográfica oscura 3D con iluminación tenue de una sola fuente, sombras marcadas, grano de película, espacio profundo y ritmo tenso | Casos inexplicables, espacio profundo, enigmas y psicología oscura |
+| 3 | **Historia Minimalista Animada** | `historia-minimalista` | Personajes vectoriales sencillos con alto contraste, ojos expresivos, dilemas divididos y tarjetas doradas de pasos | Dilemas morales, supervivencia paso a paso y experimentos sociales |
+| 4 | **Futurismo y Tecnología** | `futurismo-tech` | Estética minimalista oscura (`#050912`) con acentos en blanco, azul eléctrico y cian técnico, redes neuronales, chips y gráficos digitales | Inteligencia artificial, computación cuántica, ingeniería, robótica y futuro |
+| 5 | **Atlas y Datos Visuales** | `atlas-datos` | Mapas animados, rutas trazadas, líneas de tiempo y comparativas visuales de escala y magnitud | Historia oculta, geografía, economía y récords extremos |
 
-## 2. The plan (ONE screen, then wait)
-Show: title · the full narration, one line per cut, with its caption chunks (`WHAT IF *YOU | SWALLOW *GUM?`) · the shot list,
-one line each (what we see, what moves, which word it lands on) · new components you'll add to the kit, if any · facts and
-their sources. Ask **"Build it?"** and wait.
+Cada estilo tiene su guía detallada en `styles/<estilo>/STYLE.md` y un proyecto base funcional en `styles/<estilo>/example/`. **Lee siempre el `STYLE.md` del estilo elegido antes de escribir `src/shots.js`.**
 
-**Script rules.** Write it the way a person actually talks to a friend: full, flowing sentences with connecting words
-("Well,", "where", "but", "so", "which means"), not a list of short caption-like statements. ~90-110 words for 35 s.
-**A line is a CUT, not a sentence**: split each sentence into 1-3 lines at natural pauses (commas, "and", "where"), so
-the picture changes every 1.5-3.5 s while the voice keeps flowing (voice.py speaks each whole sentence in one pass).
-Shape: hook question, then escalation, a myth or surprise, a twist ("but if you…"), a punchy last line that loops.
-Write numbers as they're said ("seven"). Read it out loud in your head: if it sounds like captions, rewrite it.
-Original writing only: take a format you like, never another creator's script or shots. Every fact is checked against a
-reliable source (list them in `script.json` "sources"). Health topics: accurate, no gore, no scary misinformation.
+---
 
-## 3. Build
-1. `bash SKILL/scripts/new_video.sh <style> <short-name>` copies the example into `~/faceless-shorts/<short-name>/`.
-2. Write `script.json` (lines + caps + gaps; see STYLE.md).
-3. Timing: `SKILL/scripts/py SKILL/scripts/voice.py <proj>` then `SKILL/scripts/py SKILL/scripts/words.py <proj>`
-   (own recording: `words.py <proj> --audio their.m4a`; captions-only: `estimate.py <proj>`).
-4. Rewrite `src/shots.js`: one shot per line (or two for long lines), each placed with `cut(i)` and its key moments on
-   words with `Wd('word', line)`. Reuse the kit (`src/core/kit.js`); add new components there, in the style's look.
-5. In the project: `node tools/capture.mjs check` (must say CHECK OK) → `node tools/capture.mjs cues` →
-   `SKILL/scripts/py tools/mix.py .` → QA (section 4) → `node tools/capture.mjs video renders/<name>.mp4`.
-   Iterating on one shot: `node tools/capture.mjs frames review/f "4.2,4.6"` and look.
+## Comando rápido inteligente: `"Haz el tema #X"`
 
-## 4. QA: never show a frame you haven't looked at
-`node tools/capture.mjs sheet review/all.jpg 0.5 10` (a frame every 0.5 s, time-stamped) and read the whole sheet, then key
-frames full size. For every frame ask:
-- **Does it make sense?** One visual mode per shot: if the body is x-ray, ALL of it is x-ray (no shirt sleeves on an x-ray
-  body). Props move with whatever holds them (gum stays in the hand until the hand reaches the mouth). Nothing appears before
-  its cause.
-- **Does it match the narration at that moment?** The picture changes just before its line; reveals land on their word.
-- **Is anything colliding?** Moving things never cross labels, pills, the caption zone (y 1250-1550) or each other by accident.
-- **Captions:** 1-3 words, exactly one yellow word, spelled right, on the word being said, readable on a phone.
-- **Style sheet:** only the palette, flat shapes, x-ray views in cyan, danger in red.
-- **Sound:** voice clear over the music; effects soft (no harsh ticks or beeps).
-Fix, re-render the sheet, re-check. Tell the user what you caught and fixed.
+Cuando el usuario escriba `"Haz el tema #X"` (por ejemplo, `"Haz el tema #4"`), ejecuta este flujo completo de principio a fin sin pedir pasos manuales intermedios:
 
-## 5. Deliver
-Open the MP4 for the user. Also give: a share copy if > 35 MB (`ffmpeg -i in.mp4 -c:v libx264 -crf 21 -preset slow -c:a aac
--b:a 160k -movflags +faststart share.mp4`), the best cover frame (`capture.mjs frames`), a title, a caption and 5-8 hashtags.
-For own-recording mode, also give them the script with each line's timing to read against. Offer one round of precise changes
-and re-render only what changed.
+1. **Leer y marcar el tema en `temas.md`:**
+   - Localiza la línea número `X` en `temas.md`.
+   - Marca la casilla como completada cambiando `[ ]` por `[x]`.
+2. **Analizar el tema y elegir automáticamente el mejor estilo de los 5:**
+   - Evalúa la categoría principal del tema usando la tabla de arriba y define una justificación clara (`style_reason`) de por qué encaja mejor ese estilo.
+3. **Crear la carpeta del proyecto dentro del repositorio:**
+   - Ejecuta `bash scripts/new_video.sh <estilo> tema-XX-<slug>` (crea `videos/tema-XX-<slug>/`).
+4. **Escribir el guion en español de 25–30 segundos (`script.json`):**
+   - ~65–85 palabras habladas en español natural y conversacional (oraciones fluidas con conectores, gancho en los primeros 2 segundos, escalada de datos reales verificados y cierre memorable).
+   - Escribe los números tal como se pronuncian en `text` (ej. `"sesenta"`, `"setenta y dos"`), mientras que en `caps` puedes usar dígitos cortos (ej. `"*60 segundos"`).
+   - Incluye en `script.json`: `"language": "es"`, `"style": "<estilo>"`, `"style_reason": "..."`, `"voice": "brian"` (o `"george"` en misterio/atlas si encaja mejor), `"speed": 1.06`, `"thumbnail_text": "MÁX 3 PALABRAS"`, `"sources": [...]`, y el bloque `"youtube": { "title", "emoji", "description", "hashtags", "tags", "category" }`.
+5. **Generar voz humana y tiempos palabra por palabra (Python):**
+   - `./scripts/py scripts/voice.py videos/tema-XX-<slug>` (ElevenLabs `eleven_multilingual_v2` → `data/narration.wav` + `data/lines.json`).
+   - `./scripts/py scripts/words.py videos/tema-XX-<slug>` (Whisper `small`, `language="es"` → `data/words.json`).
+   - Verifica que la duración total quede entre **25 y 30 segundos**.
+6. **Construir las escenas visuales (`src/shots.js`) y la mezcla de audio:**
+   - Lee `styles/<estilo>/STYLE.md` y programa las tomas sincronizadas con `cut(i)` y `Wd('palabra', linea)` + efectos (`cues`).
+   - Dentro de `videos/tema-XX-<slug>/`:
+     - Valida con `node tools/capture.mjs check` (debe imprimir `CHECK OK`).
+     - Genera pistas de efectos y mezcla final: `node tools/capture.mjs cues && ../../scripts/py tools/mix.py .`
+7. **Control de calidad visual obligatorio (QA):**
+   - Genera la hoja de contacto: `node tools/capture.mjs sheet review/all.jpg 1 8` (para estilos 3D sin GPU añade `SOFTWARE_GL=1 QS='&res=0.55&aa=0&shadow=1024&dof=0'`).
+   - Abre y revisa `review/all.jpg`: comprueba ortografía en español, sincronización, ausencia de colisiones entre etiquetas/rostros/subtítulos y coherencia del estilo. Corrige cualquier detalle antes de renderizar el MP4 final.
+8. **Exportar los 3 entregables finales en `videos/tema-XX-<slug>/`:**
+   - Exporta `video.mp4` (1080×1920):
+     - En estilos 2D (`historia-minimalista`, `futurismo-tech`, `atlas-datos`): `node tools/capture.mjs video video.mp4`
+     - En estilos 3D (`simulacion-cientifica`, `misterio-oscuro`) sin GPU: `SOFTWARE_GL=1 QS='&res=0.55&aa=0&shadow=1024&dof=0' FPS=24 node tools/capture.mjs video video.mp4` (si excede el tiempo por comando, renderizar por bloques de ~5 s y concatenar con `ffmpeg -f concat` + `data/mix.wav`).
+   - Genera automáticamente en la misma carpeta (`videos/tema-XX-<slug>/`) si aún no se ejecutó el hook automático:
+     - `../../scripts/py ../../scripts/export_short.py . --video video.mp4`
+   - Esto garantiza los 3 archivos exactos en `videos/tema-XX-<slug>/`:
+     1. **`video.mp4`** (1080×1920, audio mezclado y `+faststart`)
+     2. **`miniatura.png`** (1080×1920, fotograma más llamativo + máximo 3 palabras grandes con borde negro)
+     3. **`youtube_info.txt`** (ficha completa lista para copiar y pegar con estilo elegido, título ≤50 chars + 1 emoji + `#Shorts`, descripción de 2 líneas + llamado a suscribirse + 4 hashtags, 10 etiquetas y configuración de YouTube).
+9. **Respaldo automático en GitHub:**
+   - Verifica que `.env` no aparezca en `git status` (debe estar ignorado por `.gitignore`).
+   - Ejecuta desde la raíz del repositorio:
+     ```bash
+     git add . && git commit -m "Video tema #X" && git push
+     ```
+   - Entrega al usuario las rutas exactas de `video.mp4`, `miniatura.png` y `youtube_info.txt`, junto con un resumen del estilo elegido.
 
-## 5b. Publish to YouTube via Zapier (only when the user asks to upload)
-All calls are Code Mode tools: run them inside `execute` as `tools.zapier.*` (do not call them as normal tools). Validated once in a real upload; the values below are exact.
+---
 
-1. **Connect.** If `list_zapier_skills` has a saved skill for uploading, use it. Otherwise make sure the YouTube app is enabled:
-   `discover_zapier_actions({ app: "YouTube" })` → `enable_zapier_action({ selected_api: "YouTubeV4CLIAPI", app_display_name: "YouTube", action: "upload_video" })`.
-   If no connection exists yet, `manage_zapier_connections({ selected_api: "YouTubeV4CLIAPI" })` returns a connect URL for the user.
-2. **Host the file.** The action's `video` / `thumbnail` params need a URL Zapier's servers can fetch; a local path is silently wrong.
-   Put the MP4 on a temp host, in this order (all tested 2026-11-03; on Windows use `curl.exe`):
-   - a. **litterbox** (1 h to 72 h expiry, up to 1 GB): `curl -F "reqtype=fileupload" -F "time=1h" -F "fileToUpload=@renders/<name>.mp4" https://litterbox.catbox.moe/resources/internals/api.php` → returns the direct URL as plain text.
-   - b. **uguu.se** (about 3 h expiry, good for shorts under 35 MB): `curl -F "files[]=@renders/<name>.mp4" https://uguu.se/upload` → returns JSON; use `files[0].url` (the `d.uguu.se/...` link).
-   - c. **catbox** (permanent, no expiry): same call as (a) without `-F "time=1h"`. Public forever, so only with the user's OK.
-   - Skip these (verified broken 2026-11-03, don't waste retries): 0x0.st (uploads disabled), tmpfiles.org (link is a viewer page, not the raw file), gofile.io (raw download needs an account token), file.io (curl API redirects to its web app), bashupload.com, temp.sh (dead).
-   - **Always verify** the URL before using it: `curl -sSI <url>` must return 200/206 with a video content-type. Never trust a host's JSON without checking.
-   - Tell the user this puts their video on a public temp host that expires by itself.
-3. **Confirm first.** This writes to the user's real channel, so confirm before executing: title, visibility (private / unlisted / public) and category.
-   Resolve `category_id` with `inspect_zapier_actions({ tool_name: "youtube_upload_video", enum_property: "category_id" })` if needed.
-   Comedy = 23 (default suggestion for Tall Tale and Deep Dive), Education = 27, Pets & Animals = 15.
-4. **Upload.**
-   `execute_zapier_write_action({ selected_api: "YouTubeV4CLIAPI", action: "upload_video", tool_name: "youtube_upload_video", params: { video: "<temp URL>", title, description (end it with #shorts), tags: [5-8 hashtags without #], category_id: "23", privacy_status, made_for_kids: false, embeddable: true, notify_subscribers: true, default_language: "en", license: "youtube" } })`
-5. **Report.** The result contains `id`; the link is `https://www.youtube.com/watch?v=<id>`. A vertical video of 60 s or less becomes a Short automatically (no extra field).
-   Open the local file for the user (`tools.browser.preview({ path: "renders/<name>.mp4" })`) and give the YouTube URL in text. The in-app browser often fails to load youtube.com with ERR_ABORTED; that is not a failed upload.
-6. **Thumbnails.** Unlisted uploads don't take a custom thumbnail through this action; offer the saved cover frame if the user later makes the video public.
+## Scripts de Python del repositorio
 
-## Adding a new style (when the user asks)
-Make `styles/<new-style>/` with `style-sheet.png`, `STYLE.md` (same sections as Inside Out: look rules, palette, format,
-engine/kit map, components, shot anatomy, cue types, QA pitfalls) and a complete `example/`. Copy Inside Out's
-`tools/`, `index.html`, `src/main.js`, `src/core/{lib,timing,captions}.js`, then build the new look's kit and shots. The
-shared scripts (voice, words, estimate, new_video, selftest) work unchanged. Add a row to the table above and run
-`selftest.sh` until every style passes.
+| Script | Función |
+|---|---|
+| `scripts/setup.sh` | Verifica dependencias, instala paquetes en `~/.faceless-shorts/venv` (`elevenlabs`, `python-dotenv`, `pillow`, `faster-whisper`, `numpy`, `scipy`) y comprueba `.env` + Whisper `small` |
+| `scripts/voice.py` | Genera narración humana con ElevenLabs SDK (`eleven_multilingual_v2`, voz default `brian`) |
+| `scripts/words.py` | Sincroniza palabras exactas con Whisper `small` en español (`language="es"`) |
+| `scripts/thumbnail.py` | Extrae el fotograma más llamativo del MP4 y genera `miniatura.png` (1080×1920) con texto de impacto (≤3 palabras con borde negro) |
+| `scripts/youtube_info.py` | Genera `youtube_info.txt` listo para copiar y pegar en YouTube Shorts |
+| `scripts/export_short.py` | Ejecuta `thumbnail.py` + `youtube_info.py` en un solo comando sobre la carpeta de salida del video |
+| `scripts/new_video.sh` | Crea un nuevo proyecto en `videos/<nombre>` a partir de uno de los 5 estilos |
+| `scripts/estimate.py` | Genera tiempos estimados sin gastar créditos de ElevenLabs (útil para pruebas o `selftest.sh --no-voice`) |
 
-## 3D styles (Deep Dive, Night File, Tall Tale)
-They render real 3D with three.js in headless Chrome. With a graphics card it's fast and full quality. Without one
-(a laptop without GPU acceleration, a cloud sandbox) render with `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024'
-FPS=24` in front of `node tools/capture.mjs ...` (≈2 s per frame; tell the user the render time up front, run it in the
-background, and QA with `sheet review/all.jpg 1 10` first). Their STYLE.md files list the 3D API.
+---
 
-## Never
-Generate images or video with AI; spend the user's money or credits; upload to YouTube or any host without the user asking and confirming; copy another creator's script, shots or frames;
-overwrite a user's project without asking; ship a frame you haven't looked at.
+## Reglas permanentes
+- Nunca subas, imprimas ni expongas `ELEVENLABS_API_KEY` ni el archivo `.env`.
+- Nunca uses plantillas ni menciones a estilos de terceros; utiliza únicamente los 5 estilos propios del repositorio.
+- Verifica cada dato científico o histórico contra fuentes confiables y regístralas en `script.json` (`"sources"`).
+- Nunca entregues un video sin revisar antes su hoja de contacto visual (`review/all.jpg`).

@@ -19,8 +19,17 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Large render outputs & temp files
-*.mp4
-*.mov
+# Secrets (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Large intermediate audio/render temp files
 *.wav
+*.mov
 *.part
+renders/
+review/
+videos/**/data/narration.wav
+videos/**/data/mix.wav
+videos/**/review/

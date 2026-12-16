@@ -1,0 +1,42 @@
+{
+ "duration": 26.82,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "\u00bfQu\u00e9 pasar\u00eda si una inteligencia artificial aprendiera a reescribir su propio c\u00f3digo?",
+   "start": 0.3,
+   "end": 4.268
+  },
+  {
+   "i": 1,
+   "text": "Al principio, cada actualizaci\u00f3n apenas la har\u00eda un poco m\u00e1s r\u00e1pida.",
+   "start": 4.488,
+   "end": 8.286
+  },
+  {
+   "i": 2,
+   "text": "Pero una versi\u00f3n m\u00e1s inteligente dise\u00f1a la siguiente en la mitad del tiempo.",
+   "start": 8.506,
+   "end": 12.805
+  },
+  {
+   "i": 3,
+   "text": "Ese ciclo se acelera hasta que millones de mejoras ocurren en minutos.",
+   "start": 13.025,
+   "end": 16.993
+  },
+  {
+   "i": 4,
+   "text": "En ingenier\u00eda, ese punto sin retorno se llama singularidad tecnol\u00f3gica.",
+   "start": 17.213,
+   "end": 20.68
+  },
+  {
+   "i": 5,
+   "text": "Por eso el mayor reto no es crearla, sino asegurarnos de que entienda nuestros valores.",
+   "start": 20.9,
+   "end": 26.02
+  }
+ ]
+}

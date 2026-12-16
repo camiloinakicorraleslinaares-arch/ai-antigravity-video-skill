@@ -1,0 +1,22 @@
+{
+  "title": "¿Qué pasa si una IA se mejora a sí misma?",
+  "language": "es",
+  "voice": "brian",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 0.8,
+  "gap": 0.22,
+  "music": "tension",
+  "sources": [
+    "I. J. Good (1965): Speculations Concerning the First Ultraintelligent Machine — explosión de inteligencia",
+    "Nick Bostrom (2014): Superintelligence — mejora recursiva y alineación"
+  ],
+  "lines": [
+    { "text": "¿Qué pasaría si una inteligencia artificial aprendiera a reescribir su propio código?", "caps": "¿Y si una *IA | reescribe su *código?" },
+    { "text": "Al principio, cada actualización apenas la haría un poco más rápida.", "caps": "Cada *versión | sería más *rápida" },
+    { "text": "Pero una versión más inteligente diseña la siguiente en la mitad del tiempo.", "caps": "Diseña la *siguiente | en mitad de *tiempo" },
+    { "text": "Ese ciclo se acelera hasta que millones de mejoras ocurren en minutos.", "caps": "*Millones de mejoras | en solo *minutos" },
+    { "text": "En ingeniería, ese punto sin retorno se llama singularidad tecnológica.", "caps": "Se llama *singularidad | *tecnológica" },
+    { "text": "Por eso el mayor reto no es crearla, sino asegurarnos de que entienda nuestros valores.", "caps": "El mayor *reto | son nuestros *valores" }
+  ]
+}

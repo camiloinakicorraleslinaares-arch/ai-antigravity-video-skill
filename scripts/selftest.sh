@@ -1,8 +1,8 @@
 #!/bin/bash
-# Proves the pipeline on this computer (~2-4 min): voice + Whisper on a 2-line script, then every style's example:
-# voice -> words -> check -> cues -> mix -> contact sheet -> a 4 s clip with sound. Prints SELFTEST PASSED.
-#   bash selftest.sh              all styles
-#   bash selftest.sh --no-voice   skip Kokoro/Whisper (estimated timing), e.g. before setup.sh has finished
+# Prueba el pipeline completo en los 5 estilos del repositorio:
+# voice (ElevenLabs) -> words (Whisper es) -> check -> cues -> mix -> sheet -> clip 4 s con audio.
+#   bash scripts/selftest.sh              todos los estilos (usa ElevenLabs)
+#   bash scripts/selftest.sh --no-voice   sin gastar créditos de ElevenLabs (tiempos estimados)
 set -u
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"; PY="$SKILL/scripts/py"
 T="$HOME/faceless-shorts/_selftest"; rm -rf "$T"; mkdir -p "$T"; LOG="$T/selftest.log"; : > "$LOG"

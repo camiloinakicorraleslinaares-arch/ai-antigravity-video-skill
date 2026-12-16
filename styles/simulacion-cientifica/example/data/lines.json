@@ -1,0 +1,42 @@
+{
+ "duration": 25.647,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "\u00bfQu\u00e9 le pasa a tu cuerpo si aguantas la respiraci\u00f3n al m\u00e1ximo?",
+   "start": 0.3,
+   "end": 4.268
+  },
+  {
+   "i": 1,
+   "text": "Durante los primeros treinta segundos, tus pulmones est\u00e1n llenos de ox\u00edgeno.",
+   "start": 4.488,
+   "end": 8.286
+  },
+  {
+   "i": 2,
+   "text": "Pero el di\u00f3xido de carbono empieza a acumularse en tu sangre,",
+   "start": 8.506,
+   "end": 12.303
+  },
+  {
+   "i": 3,
+   "text": "y esa se\u00f1al, no la falta de aire, dispara la alarma en tu cerebro.",
+   "start": 12.523,
+   "end": 17.473
+  },
+  {
+   "i": 4,
+   "text": "Tu coraz\u00f3n reduce el ritmo para ahorrar energ\u00eda,",
+   "start": 17.693,
+   "end": 20.499
+  },
+  {
+   "i": 5,
+   "text": "y si insistes, el cerebro te desconecta para volver a respirar solo.",
+   "start": 20.719,
+   "end": 24.847
+  }
+ ]
+}

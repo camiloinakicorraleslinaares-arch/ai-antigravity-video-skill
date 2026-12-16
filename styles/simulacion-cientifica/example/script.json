@@ -1,0 +1,22 @@
+{
+  "title": "¿Qué pasa si aguantas la respiración al máximo?",
+  "language": "es",
+  "voice": "brian",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 0.8,
+  "gap": 0.22,
+  "music": "tension",
+  "sources": [
+    "Healthline — efectos fisiológicos de contener la respiración (acumulación de CO2 y reflejo respiratorio)",
+    "Reflejo de inmersión mamífero: bradicardia refleja para conservar oxígeno"
+  ],
+  "lines": [
+    { "text": "¿Qué le pasa a tu cuerpo si aguantas la respiración al máximo?", "caps": "¿Qué le *pasa | si aguantas la *respiración?" },
+    { "text": "Durante los primeros treinta segundos, tus pulmones están llenos de oxígeno.", "caps": "Tus *pulmones | siguen llenos de *oxígeno" },
+    { "text": "Pero el dióxido de carbono empieza a acumularse en tu sangre,", "caps": "El *CO₂ | sube en tu *sangre" },
+    { "text": "y esa señal, no la falta de aire, dispara la alarma en tu cerebro.", "caps": "Esa *señal | dispara la *alarma" },
+    { "text": "Tu corazón reduce el ritmo para ahorrar energía,", "caps": "Tu *corazón | baja el *ritmo" },
+    { "text": "y si insistes, el cerebro te desconecta para volver a respirar solo.", "caps": "Tu *cerebro | te *desconecta | para *respirar" }
+  ]
+}

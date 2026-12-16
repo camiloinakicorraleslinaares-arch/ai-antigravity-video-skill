@@ -1,0 +1,51 @@
+{
+ "duration": 28.077,
+ "voice": "brian",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "model": "eleven_multilingual_v2",
+ "speed": 1.08,
+ "lines": [
+  {
+   "i": 0,
+   "text": "¿Qué le pasa a tu cuerpo en los primeros sesenta segundos tras un rayo?",
+   "start": 0.25,
+   "end": 3.465
+  },
+  {
+   "i": 1,
+   "text": "En milisegundos, treinta mil amperios rodean tu piel casi sin entrar profundamente,",
+   "start": 3.665,
+   "end": 8.525
+  },
+  {
+   "i": 2,
+   "text": "mientras el aire alcanza cinco veces el calor del Sol.",
+   "start": 8.975,
+   "end": 11.814
+  },
+  {
+   "i": 3,
+   "text": "Aun así, la sobrecarga bloquea de golpe todo tu sistema nervioso,",
+   "start": 12.014,
+   "end": 16.024
+  },
+  {
+   "i": 4,
+   "text": "puede detener tu corazón en seco y cortar tu respiración automática.",
+   "start": 16.524,
+   "end": 20.75
+  },
+  {
+   "i": 5,
+   "text": "Lo increíble es que casi el noventa por ciento sobrevive,",
+   "start": 20.95,
+   "end": 23.75
+  },
+  {
+   "i": 6,
+   "text": "porque actuar en ese primer minuto mantiene vivo tu cerebro.",
+   "start": 24.22,
+   "end": 27.197
+  }
+ ]
+}

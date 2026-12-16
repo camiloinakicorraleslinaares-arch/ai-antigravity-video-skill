@@ -1,0 +1,73 @@
+{
+  "title": "¿Qué le pasa a tu cuerpo durante los primeros 60 segundos si te cae un rayo?",
+  "language": "es",
+  "style": "simulacion-cientifica",
+  "style_reason": "permite mostrar en 3D sobre fondo oscuro el recorrido eléctrico por la piel, la onda térmica, el bloqueo del sistema nervioso y el paro cardíaco en rayos X con máxima claridad científica",
+  "voice": "brian",
+  "speed": 1.08,
+  "lead": 0.25,
+  "outro": 0.7,
+  "gap": 0.2,
+  "music": "tension",
+  "thumbnail_text": "IMPACTO DE RAYO",
+  "youtube": {
+    "title": "¿Qué pasa si te cae un rayo? ⚡ #Shorts",
+    "emoji": "⚡",
+    "description": "Un solo rayo supera los 30,000 amperios y cinco veces el calor del Sol en milisegundos.\nDescubre qué ocurre dentro de tu cuerpo en los primeros 60 segundos y por qué casi el 90% sobrevive. ¡Suscríbete para más ciencia visual cada día!",
+    "hashtags": [
+      "#ciencia",
+      "#rayo",
+      "#cuerpohumano",
+      "#shorts"
+    ],
+    "tags": [
+      "rayo",
+      "cuerpo humano",
+      "ciencia",
+      "simulación 3d",
+      "física",
+      "sistema nervioso",
+      "corazón",
+      "datos curiosos",
+      "supervivencia",
+      "youtube shorts"
+    ],
+    "category": "Ciencia y tecnología"
+  },
+  "sources": [
+    "NOAA / National Weather Service: Lightning Science (~30,000 amperes, up to 300 million volts, ~30,000 °C plasma channel — 5x hotter than the Sun's surface)",
+    "CDC & Wilderness Medical Society: Lightning strike pathophysiology (external flashover effect, cardiac arrest, respiratory paralysis, ~90% survival rate)",
+    "NIH / StatPearls: Lightning Injuries (immediate CPR in the first minute prevents hypoxic brain injury)"
+  ],
+  "lines": [
+    {
+      "text": "¿Qué le pasa a tu cuerpo en los primeros sesenta segundos tras un rayo?",
+      "caps": "¿Qué le *pasa | a tu *cuerpo | en *60 segundos | tras un *rayo?"
+    },
+    {
+      "text": "En milisegundos, treinta mil amperios rodean tu piel casi sin entrar profundamente,",
+      "caps": "En *milisegundos | *30,000 amperios | rodean tu *piel | casi sin *entrar"
+    },
+    {
+      "text": "mientras el aire alcanza cinco veces el calor del Sol.",
+      "caps": "El *aire alcanza | *5 veces | el calor del *Sol"
+    },
+    {
+      "text": "Aun así, la sobrecarga bloquea de golpe todo tu sistema nervioso,",
+      "caps": "La *sobrecarga | *bloquea tu | sistema *nervioso"
+    },
+    {
+      "text": "puede detener tu corazón en seco y cortar tu respiración automática.",
+      "caps": "Detiene tu *corazón | y corta tu *respiración"
+    },
+    {
+      "text": "Lo increíble es que casi el noventa por ciento sobrevive,",
+      "caps": "Lo *increíble: | casi el *90% | *sobrevive"
+    },
+    {
+      "text": "porque actuar en ese primer minuto mantiene vivo tu cerebro.",
+      "caps": "Actuar en el | primer *minuto | mantiene *vivo | tu *cerebro",
+      "gap": 0.18
+    }
+  ]
+}
